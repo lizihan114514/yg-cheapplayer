@@ -1,0 +1,5 @@
+.token
+*.apk
+*.aab
+__pycache__/
+.git/
