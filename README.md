@@ -6,7 +6,9 @@
 
 ## 下载
 
-前往 [Releases](../../releases) 下载最新的 `apk`，在手机上点开安装即可（需允许「安装未知来源应用」）。
+**[⬇ cheap-player-v1.14.514.apk](https://github.com/lizihan114514/yg-cheapplayer/releases/download/v1.14.514-0721.67/cheap-player-v1.14.514.apk)** · 195 MiB
+
+在手机上点开安装即可（需允许「安装未知来源应用」）。全部版本见 [Releases](../../releases)。
 
 ## 应用信息
 
@@ -55,7 +57,7 @@ GitHub 单个文件上限 100 MiB，直接 `git push` 一个 195 MiB 的 APK 会
 export GITHUB_TOKEN=ghp_xxxxxxxx
 python3 upload_release.py \
   --repo OWNER/REPO \
-  --apk "便宜模型做的播放器.apk" \
+  --apk "cheap-player-v1.14.514.apk" \
   --tag v1.14.514-0721.67 \
   --name "便宜模型做的播放器 v1.14.514" \
   --notes-file README.md

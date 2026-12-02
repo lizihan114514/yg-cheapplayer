@@ -17,7 +17,7 @@ UP = "uploads.github.com"
 UA = "apk-publish/1.0"
 
 
-def req(method, url, token, data=None, ctype="application/json", timeout=60):
+def req(method, url, token, data=None, ctype="application/json", timeout=60, ok=(200, 201, 204)):
     parts = urllib.parse.urlsplit(url if url.startswith("http") else API + url)
     conn = http.client.HTTPSConnection(parts.netloc, timeout=timeout)
     path = parts.path + ("?" + parts.query if parts.query else "")
@@ -38,14 +38,14 @@ def req(method, url, token, data=None, ctype="application/json", timeout=60):
         js = json.loads(raw) if raw else {}
     except Exception:
         js = {"raw": raw.decode("utf-8", "replace")}
-    if r.status >= 400:
+    if r.status not in ok:
         raise SystemExit(f"[{method} {parts.path}] {r.status} {js.get('message', raw[:300])}")
     return js, r.status
 
 
 def ensure_repo(token, slug, private, desc):
     owner, name = slug.split("/", 1)
-    js, _ = req("GET", f"/repos/{slug}", token)
+    js, _ = req("GET", f"/repos/{slug}", token, ok=(200, 404))
     if js.get("full_name"):
         print(f"仓库已存在: {js['html_url']}")
         return js
@@ -61,7 +61,7 @@ def ensure_repo(token, slug, private, desc):
 
 
 def ensure_release(token, slug, tag, name, notes, prerelease):
-    js, _ = req("GET", f"/repos/{slug}/releases/tags/{tag}", token)
+    js, _ = req("GET", f"/repos/{slug}/releases/tags/{tag}", token, ok=(200, 404))
     if js.get("id"):
         print(f"Release 已存在: {js['html_url']}")
         return js
